@@ -32,6 +32,9 @@
 
 @layer base {
   html {
+    /* Everything is sized in rem, so this scales the whole layout up on screens
+       wider than 1440px. Percentages keep the visitor's browser font size. */
+    font-size: clamp(100%, calc(100% + (100vw - 1440px) * 0.007), 150%);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
@@ -61,7 +64,9 @@
 
 @layer components {
   .container-x {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    /* Full width at every size; only the side gutters grow with the screen. */
+    @apply w-full;
+    padding-inline: clamp(1.25rem, 4vw, 8rem);
   }
   .section {
     @apply relative py-10 sm:py-14;

@@ -30,7 +30,7 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           <SocialLinks />
           <a href="#home" aria-label="Back to top" className="btn-ghost !min-h-[44px] !w-11 !p-0">
-            <ArrowUp className="h-[18px] w-[18px]" aria-hidden />
+            <ArrowUp className="h-[1.125rem] w-[1.125rem]" aria-hidden />
           </a>
         </div>
       </div>

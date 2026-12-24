@@ -2,7 +2,8 @@ import { marqueeItems } from "@/data/portfolio";
 
 /** Decorative, endlessly scrolling strip of technologies. Pauses on hover. */
 export default function TechMarquee() {
-  const row = [...marqueeItems, ...marqueeItems];
+  // Two copies per half, so the -50% loop never runs short on ultrawide screens.
+  const row = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems];
 
   return (
     <div

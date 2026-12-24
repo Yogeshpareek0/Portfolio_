@@ -69,7 +69,7 @@ const config: Config = {
       animation: {
         float: "float 6s ease-in-out infinite",
         blink: "blink 1s step-end infinite",
-        marquee: "marquee 32s linear infinite",
+        marquee: "marquee 64s linear infinite",
         dropY: "dropY 1.8s ease-in-out infinite",
         slideX: "slideX 1.8s ease-in-out infinite",
         "flow-x": "flow-x 1.8s linear infinite",

@@ -139,7 +139,7 @@ export default function Contact() {
 
               <div className="border-t border-line pt-7">
                 <h3 className="font-semibold">What I can help with</h3>
-                <ul className="mt-4 space-y-3 text-[15px] text-muted">
+                <ul className="mt-4 space-y-3 text-[0.9375rem] text-muted">
                   {contactTopics.map((t) => (
                     <li key={t} className="flex gap-3">
                       <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />

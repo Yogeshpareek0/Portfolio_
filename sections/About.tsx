@@ -31,8 +31,8 @@ export default function About() {
         <Reveal>
           <div className="card split lg:grid-cols-[1.35fr_1fr]">
             <div className="flex flex-col justify-center gap-5">
-              <p className="text-lg leading-relaxed">{aboutSummary}</p>
-              <p className="leading-relaxed text-muted">{aboutCurrent}</p>
+              <p className="max-w-[70ch] text-lg leading-relaxed">{aboutSummary}</p>
+              <p className="max-w-[70ch] leading-relaxed text-muted">{aboutCurrent}</p>
             </div>
             <ul className="divide-y divide-line !py-3 sm:!py-4">
               {aboutHighlights.map((h) => (

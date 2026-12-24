@@ -57,7 +57,7 @@ export default function GromaxHierarchy() {
                 ) : null}
                 {lvl.whatsapp ? (
                   <span
-                    className="flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-1 text-[11px] font-medium text-emerald-600 dark:text-emerald-400"
+                    className="flex shrink-0 items-center gap-1 rounded-full bg-emerald-500/15 px-2 py-1 text-[0.6875rem] font-medium text-emerald-600 dark:text-emerald-400"
                     title="Receives automated WhatsApp reports & reminders"
                   >
                     <MessageCircle className="h-3 w-3" aria-hidden />

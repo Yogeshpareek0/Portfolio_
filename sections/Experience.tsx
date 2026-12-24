@@ -65,7 +65,7 @@ export default function Experience() {
                       <StaggerChips items={exp.tech} label="Technologies used" className="mt-5" />
                     </header>
 
-                    <ul className="grid content-center gap-x-8 gap-y-3.5 text-[15px] leading-relaxed sm:grid-cols-2">
+                    <ul className="grid content-center gap-x-8 gap-y-3.5 text-[0.9375rem] leading-relaxed sm:grid-cols-2">
                       {exp.highlights.map((h, j) => (
                         <motion.li
                           key={h}
