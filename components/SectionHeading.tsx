@@ -9,7 +9,7 @@ type Props = {
   id?: string;
 };
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function SectionHeading({ eyebrow, title, description, id }: Props) {
   const words = title.split(" ");
