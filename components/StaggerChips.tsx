@@ -4,8 +4,8 @@ import { motion } from "framer-motion";
 
 const list = { hidden: {}, show: { transition: { staggerChildren: 0.045 } } };
 const chip = {
-  hidden: { opacity: 0, scale: 0.6, y: 8 },
-  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring" as const, stiffness: 320, damping: 20 } },
+  hidden: { opacity: 0, scale: 0.92, y: 6 },
+  show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring" as const, stiffness: 320, damping: 28 } },
 };
 
 /** Chips that pop in one after another when scrolled into view. */
@@ -27,7 +27,7 @@ export default function StaggerChips({
       variants={list}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: "-40px" }}
+      viewport={{ once: true, margin: "-40px 0px" }}
     >
       {items.map((t) => (
         <motion.li key={t} variants={chip} className={chipClassName}>

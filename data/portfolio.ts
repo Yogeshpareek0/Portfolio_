@@ -34,7 +34,6 @@ export type Education = {
   degree: string;
   institution: string;
   year: string;
-  score?: string;
   status?: string;
 };
 
@@ -48,7 +47,6 @@ export type FlowIcon =
   | "radio"
   | "user"
   | "users"
-  | "graduation"
   | "calculator"
   | "code"
   | "briefcase"
@@ -170,7 +168,10 @@ export const apiFlow: FlowNode[] = [
 ];
 
 export const aboutSummary =
-  "I'm a .NET Developer with 3+ years of experience, strongest in SQL Server design and optimization. I build ASP.NET Core APIs, Angular dashboards and real-time features, and my commerce and finance background (B.Com, M.Com) keeps my work analytical and detail-focused.";
+  "I'm a .NET Developer with 3+ years of experience, strongest in SQL Server design and optimization. I build ASP.NET Core APIs, Angular dashboards and real-time features, and my commerce and finance background keeps my work analytical and detail-focused.";
+
+export const aboutCurrent =
+  "At Load Infotech I work on Gromax, a live tractor CRM: backend APIs, SQL Server procedures, Angular dashboards and the WhatsApp utility that sends reports and reminders.";
 
 export const aboutHighlights = [
   { title: "Database depth", text: "Schema, indexing, T-SQL" },
@@ -180,12 +181,14 @@ export const aboutHighlights = [
 ];
 
 export const careerFlow: FlowNode[] = [
-  { label: "B.Com · M.Com", sub: "2017 – 2019", icon: "graduation" },
   { label: "Accounts & Ops", sub: "2019 – 2023", icon: "calculator" },
   { label: "Sivneri System", sub: "Intern · 2023–24", icon: "code" },
   { label: "India Result", sub: "2024 – 2025", icon: "briefcase" },
   { label: "Load Infotech", sub: "2025 – Present", icon: "rocket" },
 ];
+
+export const dbIntro =
+  "The database is where I'm strongest. I design the schema, write the procedures behind business logic and reporting, and tune the queries that dashboards depend on.";
 
 export const dbTiles: DbTile[] = [
   { icon: "table", title: "Schema design", text: "Primary & composite keys" },
@@ -329,28 +332,14 @@ export const education: Education[] = [
     year: "2025 – 2027 (Expected)",
     status: "Pursuing",
   },
-  {
-    degree: "M.Com",
-    institution: "Maharshi Dayanand Saraswati University (MDSU), Ajmer",
-    year: "2019",
-  },
-  {
-    degree: "B.Com",
-    institution: "Maharshi Dayanand Saraswati University (MDSU), Ajmer",
-    year: "2017",
-  },
-  {
-    degree: "12th (HSC) — Commerce",
-    institution: "Rajasthan Board (RBSE)",
-    year: "2014",
-    score: "73%",
-  },
-  {
-    degree: "10th (SSC)",
-    institution: "Rajasthan Board (RBSE)",
-    year: "2012",
-    score: "64%",
-  },
+];
+
+// Shown beside the contact form. Each item maps to work listed above.
+export const contactTopics = [
+  "ASP.NET Core Web APIs",
+  "SQL Server design and query tuning",
+  "Angular dashboards and CRM interfaces",
+  "Real-time features with WebSocket",
 ];
 
 // Shown as "Key strengths" — the resume lists no formal certifications or awards.

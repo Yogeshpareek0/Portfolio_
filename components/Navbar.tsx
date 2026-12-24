@@ -42,12 +42,12 @@ export default function Navbar() {
       animate={{ opacity: ready ? 1 : 0 }}
       transition={{ duration: 0.6 }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "glass border-x-0 border-t-0 shadow-soft" : "border-b border-transparent"
+        scrolled ? "glass border-x-0 border-t-0" : "border-b border-transparent"
       }`}
     >
       <nav aria-label="Main" className="container-x flex h-16 items-center justify-between">
-        <a href="#home" className="flex items-center gap-2.5 font-semibold" aria-label={`${site.name} — home`}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent2 text-sm font-bold text-white">
+        <a href="#home" className="flex items-center gap-2.5 font-display font-semibold tracking-tight" aria-label={`${site.name} — home`}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent font-display text-sm font-bold text-on-accent">
             YP
           </span>
           <span className="hidden sm:inline">{site.name}</span>
@@ -67,7 +67,7 @@ export default function Navbar() {
                 {active === item.id && (
                   <motion.span
                     layoutId="nav-indicator"
-                    className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gradient-to-r from-accent to-accent2"
+                    className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-accent"
                   />
                 )}
               </a>
@@ -86,7 +86,7 @@ export default function Navbar() {
           <ThemeToggle />
           <button
             type="button"
-            className="glass flex h-11 w-11 items-center justify-center rounded-xl lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-card lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-drawer"
@@ -115,7 +115,7 @@ export default function Navbar() {
               id="mobile-drawer"
               role="dialog"
               aria-label="Navigation menu"
-              className="glass fixed right-0 top-16 z-50 h-[calc(100dvh-4rem)] w-[min(20rem,85vw)] overflow-y-auto border-y-0 border-r-0 p-5 lg:hidden"
+              className="fixed right-0 top-16 z-50 h-[calc(100dvh-4rem)] w-[min(20rem,85vw)] overflow-y-auto border-l border-line bg-bg p-5 lg:hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -128,7 +128,7 @@ export default function Navbar() {
                       href={item.href}
                       onClick={() => setOpen(false)}
                       aria-current={active === item.id ? "page" : undefined}
-                      className={`flex min-h-[48px] items-center rounded-xl px-4 text-base font-medium transition-colors ${
+                      className={`flex min-h-[48px] items-center rounded-lg px-4 text-base font-medium transition-colors ${
                         active === item.id
                           ? "bg-accent/10 text-accent"
                           : "text-muted hover:bg-card hover:text-fg"

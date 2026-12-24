@@ -4,7 +4,7 @@ A responsive portfolio built with **Next.js (App Router)**, **React**, **TypeScr
 
 ## Features
 
-- Dark / light theme: system preference on first visit, saved in `localStorage`, no flash on load
+- Dark / light theme: dark by default, the visitor's choice is saved in `localStorage`, no flash on load
 - Responsive layout with a mobile navigation drawer
 - Sections: Hero, About, Skills, Experience, Projects, Education (with key strengths), Contact
 - Scroll progress bar, active-section nav indicator, scroll-reveal animations, back-to-top button
@@ -35,7 +35,7 @@ Edit **`data/portfolio.ts`**. It holds your name, contact details, skills, exper
 
 - To show **GitHub**, **LinkedIn** or **location**, fill in `site.github`, `site.linkedin` and `site.location`. They were not in the resume, so they are empty and hidden for now.
 - To add a **project link**, set `liveUrl` or `githubUrl` on that project.
-- To use a **profile photo**, put it in `public/` and replace the "YP" placeholder in `sections/Hero.tsx` with a `next/image` component.
+- To use a **profile photo**, put it in `public/` and replace the "YP" monogram in `sections/Hero.tsx` with a `next/image` component.
 - To update the **resume PDF**, replace `public/Yogesh_Pareek_Resume.pdf` (keep the file name, or change `site.resumePath`).
 
 ## Contact form setup (Resend)

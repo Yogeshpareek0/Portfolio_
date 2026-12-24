@@ -6,10 +6,10 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line py-10">
+    <footer className="border-t border-line py-8">
       <div className="container-x flex flex-col items-center justify-between gap-6 md:flex-row">
         <div className="text-center md:text-left">
-          <p className="font-semibold">{site.name}</p>
+          <p className="font-display font-semibold">{site.name}</p>
           <p className="mt-1 text-sm text-muted">
             © {year} {site.name}. All rights reserved.
           </p>

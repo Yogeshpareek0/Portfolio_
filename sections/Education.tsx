@@ -16,58 +16,46 @@ export default function Education() {
   return (
     <section id="education" aria-labelledby="education-title" className="section">
       <div className="container-x">
-        <SectionHeading id="education-title" eyebrow="education" title="Education & strengths" />
+        <SectionHeading id="education-title" title="Education & strengths" />
 
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-          <ol className="relative space-y-5 border-l border-line pl-8">
-            {education.map((e, i) => (
-              <li key={e.degree} className="relative">
-                <span
-                  aria-hidden
-                  className="absolute -left-[2.85rem] top-4 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-bg text-accent2 shadow-soft"
-                >
-                  <GraduationCap className="h-4 w-4" />
-                </span>
-                <Reveal direction="left" delay={i * 0.07}>
-                  <article className="card p-5 transition hover:border-accent/50 hover:shadow-glow">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <h3 className="text-lg font-bold">{e.degree}</h3>
-                      <span className="font-mono text-sm text-muted">{e.year}</span>
-                    </div>
-                    <p className="mt-1 text-sm text-muted">{e.institution}</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {e.status ? (
-                        <span className="rounded-full bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
-                          {e.status}
-                        </span>
-                      ) : null}
-                      {e.score ? <span className="chip">Score: {e.score}</span> : null}
-                    </div>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
-
-          <ul className="grid gap-4 self-start sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" aria-label="Key strengths">
-            {strengths.map((s, i) => {
-              const Icon = strengthIcons[s.icon];
-              return (
-                <li key={s.title}>
-                  <Reveal direction="scale" delay={i * 0.08} className="h-full">
-                    <div className="card group h-full p-5 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow">
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-accent/15 to-accent2/15 text-accent transition group-hover:rotate-6 group-hover:scale-110">
-                        <Icon className="h-5 w-5" aria-hidden />
+        <Reveal>
+          <div className="card split lg:grid-cols-[1fr_1.5fr]">
+            <div className="space-y-8">
+              {education.map((e) => (
+                <article key={e.degree} className="flex h-full flex-col">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="icon-tile">
+                      <GraduationCap className="h-5 w-5" aria-hidden />
+                    </span>
+                    {e.status ? (
+                      <span className="rounded-md bg-accent/10 px-2.5 py-1 text-xs font-medium text-accent">
+                        {e.status}
                       </span>
-                      <p className="mt-3 font-semibold">{s.title}</p>
-                      <p className="mt-1 text-sm text-muted">{s.text}</p>
+                    ) : null}
+                  </div>
+                  <h3 className="mt-6 text-4xl font-semibold tracking-tight">{e.degree}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{e.institution}</p>
+                  <p className="mt-6 font-mono text-sm lg:mt-auto lg:pt-6">{e.year}</p>
+                </article>
+              ))}
+            </div>
+
+            <ul className="divide-y divide-line !py-3" aria-label="Key strengths">
+              {strengths.map((s) => {
+                const Icon = strengthIcons[s.icon];
+                return (
+                  <li key={s.title} className="flex items-center gap-4 py-4">
+                    <Icon className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+                    <div className="grid min-w-0 flex-1 gap-0.5 sm:grid-cols-2 sm:items-center sm:gap-4">
+                      <p className="font-semibold">{s.title}</p>
+                      <p className="text-sm text-muted">{s.text}</p>
                     </div>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

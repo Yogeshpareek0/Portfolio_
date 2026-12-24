@@ -2,7 +2,7 @@ import { Github, Linkedin, Mail } from "lucide-react";
 import { site } from "@/data/portfolio";
 
 const base =
-  "glass flex h-11 w-11 items-center justify-center rounded-xl text-muted transition hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent";
+  "flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-card text-muted transition hover:border-accent/60 hover:text-accent";
 
 /** Renders only the links that exist in the site data. */
 export default function SocialLinks({ className = "" }: { className?: string }) {

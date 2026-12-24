@@ -3,25 +3,29 @@
 @tailwind utilities;
 
 :root {
-  --bg: 248 249 252;
-  --fg: 15 23 42;
-  --muted: 100 116 139;
+  --bg: 246 247 249;
+  --fg: 22 24 29;
+  --muted: 86 92 105;
   --card: 255 255 255;
-  --line: 226 232 240;
-  --accent: 79 70 229;
-  --accent2: 8 145 178;
-  --shadow: 30 41 90;
+  --raised: 241 243 246;
+  --line: 222 225 231;
+  --accent: 37 84 224;
+  --accent2: 104 82 214;
+  --on-accent: 255 255 255;
+  --shadow: 22 24 29;
   color-scheme: light;
 }
 
 .dark {
-  --bg: 7 9 15;
-  --fg: 232 236 245;
-  --muted: 148 158 180;
-  --card: 16 20 32;
-  --line: 36 43 62;
-  --accent: 129 140 248;
-  --accent2: 34 211 238;
+  --bg: 14 15 18;
+  --fg: 236 238 242;
+  --muted: 160 166 178;
+  --card: 21 23 27;
+  --raised: 28 30 36;
+  --line: 44 47 55;
+  --accent: 110 155 255;
+  --accent2: 167 155 255;
+  --on-accent: 11 16 30;
   --shadow: 0 0 0;
   color-scheme: dark;
 }
@@ -35,6 +39,15 @@
   body {
     @apply bg-bg font-sans text-fg antialiased;
     overflow-x: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
     background: rgb(var(--accent) / 0.25);
@@ -51,31 +64,45 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
   .section {
-    @apply relative py-20 sm:py-28;
+    @apply relative py-10 sm:py-14;
   }
   .glass {
-    @apply border border-line bg-card/70 backdrop-blur-xl;
+    @apply border border-line bg-bg/85 backdrop-blur-xl;
   }
+  /* One surface. Content inside is split with dividers, not nested cards. */
   .card {
-    @apply rounded-2xl border border-line bg-card/80 shadow-soft backdrop-blur-xl;
+    @apply rounded-2xl border border-line bg-card shadow-soft;
   }
-  .gradient-text {
-    @apply bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent;
+  .card-hover {
+    @apply transition duration-300 hover:border-accent/40 hover:shadow-lift;
+  }
+  /* Left/right card: stacks with a horizontal divider below lg. */
+  .split {
+    @apply grid divide-y divide-line lg:divide-x lg:divide-y-0;
+  }
+  .split > * {
+    @apply min-w-0 p-6 sm:p-8;
+  }
+  .label {
+    @apply font-mono text-xs text-muted;
+  }
+  .icon-tile {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-raised text-accent;
   }
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[0.97];
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition duration-200 active:scale-[0.98];
   }
   .btn-primary {
-    @apply btn bg-gradient-to-r from-accent to-accent2 text-white shadow-glow hover:brightness-110;
+    @apply btn bg-accent text-on-accent hover:bg-accent/85;
   }
   .btn-ghost {
-    @apply btn border border-line bg-card/60 text-fg backdrop-blur hover:border-accent/60 hover:bg-card;
+    @apply btn border border-line bg-card text-fg hover:border-accent/50 hover:bg-raised;
   }
   .chip {
-    @apply inline-flex items-center rounded-full border border-line bg-bg/60 px-3 py-1 text-xs font-medium text-muted transition-colors;
+    @apply inline-flex items-center rounded-md border border-line bg-raised px-2.5 py-1 font-mono text-xs text-fg/80 transition-colors hover:border-accent/40 hover:text-fg;
   }
   .input {
-    @apply w-full rounded-xl border border-line bg-bg/60 px-4 py-3 text-sm text-fg outline-none transition placeholder:text-muted/70 focus:border-accent focus:ring-2 focus:ring-accent/25;
+    @apply w-full rounded-lg border border-line bg-bg px-4 py-3 text-base text-fg outline-none transition placeholder:text-muted/80 hover:border-muted/50 focus:border-accent focus:ring-2 focus:ring-accent/25 sm:text-sm;
   }
 }
 
@@ -93,9 +120,9 @@ html.theme-transition *::after {
 
 .bg-grid {
   background-image:
-    linear-gradient(rgb(var(--line) / 0.55) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--line) / 0.55) 1px, transparent 1px);
-  background-size: 48px 48px;
+    linear-gradient(rgb(var(--line) / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--line) / 0.4) 1px, transparent 1px);
+  background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
 }

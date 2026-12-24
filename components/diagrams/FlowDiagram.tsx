@@ -7,7 +7,6 @@ import {
   Calculator,
   Code2,
   Database,
-  GraduationCap,
   Monitor,
   Plug,
   Radio,
@@ -27,20 +26,31 @@ const icons: Record<FlowIcon, LucideIcon> = {
   radio: Radio,
   user: User,
   users: Users,
-  graduation: GraduationCap,
   calculator: Calculator,
   code: Code2,
   briefcase: Briefcase,
   rocket: Rocket,
 };
 
-function Connector({ delay, bidirectional }: { delay: number; bidirectional: boolean }) {
-  const dot =
-    "absolute left-1/2 top-0 -ml-[3px] h-1.5 w-1.5 rounded-full bg-accent2 shadow-[0_0_8px_rgb(var(--accent2))] animate-dropY md:left-0 md:top-1/2 md:ml-0 md:-mt-[3px] md:animate-slideX";
+type Orientation = "responsive" | "vertical";
+
+function Connector({
+  delay,
+  bidirectional,
+  orientation,
+}: {
+  delay: number;
+  bidirectional: boolean;
+  orientation: Orientation;
+}) {
+  const vertical = orientation === "vertical";
+  const dot = `absolute left-1/2 top-0 -ml-[3px] h-1.5 w-1.5 rounded-full bg-accent animate-dropY ${
+    vertical ? "" : "md:left-0 md:top-1/2 md:ml-0 md:-mt-[3px] md:animate-slideX"
+  }`;
   return (
     <div
       aria-hidden
-      className="relative mx-auto h-8 w-px flex-none bg-gradient-to-b from-line via-accent/50 to-line md:mx-0 md:h-px md:w-12 md:bg-gradient-to-r"
+      className={`relative ml-9 h-6 w-px flex-none bg-line ${vertical ? "" : "md:ml-0 md:h-px md:w-8 md:self-center"}`}
     >
       <span className={dot} style={{ animationDelay: `${delay}s` }} />
       {bidirectional ? (
@@ -53,35 +63,51 @@ function Connector({ delay, bidirectional }: { delay: number; bidirectional: boo
   );
 }
 
-/** Horizontal (desktop) / vertical (mobile) chain of nodes with animated data dots. */
+/**
+ * Chain of nodes with animated data dots. "responsive" runs horizontally from md
+ * up; "vertical" always stacks, for use in the side column of a split card.
+ */
 export default function FlowDiagram({
   nodes,
   bidirectional = false,
+  orientation = "responsive",
   label,
 }: {
   nodes: FlowNode[];
   bidirectional?: boolean;
+  orientation?: Orientation;
   label: string;
 }) {
+  const vertical = orientation === "vertical";
   return (
-    <div role="img" aria-label={label} className="flex flex-col items-stretch md:flex-row md:items-center">
+    <div
+      role="img"
+      aria-label={label}
+      className={`flex flex-col items-stretch ${vertical ? "" : "md:flex-row md:items-stretch"}`}
+    >
       {nodes.map((n, i) => {
         const Icon = icons[n.icon];
         return (
           <Fragment key={n.label}>
             <motion.div
-              initial={{ opacity: 0, scale: 0.85, y: 14 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: i * 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="min-w-0 flex-1 rounded-xl border border-line bg-bg/60 px-3 py-3 text-center transition hover:border-accent/60 hover:shadow-glow"
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px 0px" }}
+              transition={{ duration: 0.5, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className={`flex min-w-0 items-center gap-3.5 rounded-lg border border-line bg-raised px-4 py-3 transition-colors hover:border-accent/50 ${
+                vertical ? "" : "md:flex-1 md:flex-col md:items-start md:gap-3 md:py-4"
+              }`}
             >
-              <Icon className="mx-auto h-5 w-5 text-accent" aria-hidden />
-              <p className="mt-1.5 text-xs font-semibold sm:text-sm">{n.label}</p>
-              {n.sub ? <p className="mt-0.5 text-[11px] leading-tight text-muted">{n.sub}</p> : null}
+              <span className={`flex w-10 shrink-0 justify-center ${vertical ? "" : "md:w-auto"}`}>
+                <Icon className="h-5 w-5 text-accent" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold">{n.label}</p>
+                {n.sub ? <p className="mt-0.5 text-xs leading-snug text-muted">{n.sub}</p> : null}
+              </div>
             </motion.div>
             {i < nodes.length - 1 ? (
-              <Connector delay={i * 0.35} bidirectional={bidirectional} />
+              <Connector delay={i * 0.35} bidirectional={bidirectional} orientation={orientation} />
             ) : null}
           </Fragment>
         );

@@ -12,7 +12,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="glass relative flex h-11 w-11 items-center justify-center rounded-xl text-fg transition hover:border-accent/60"
+      className="relative flex h-11 w-11 items-center justify-center rounded-lg border border-line bg-card text-fg transition hover:border-accent/60"
     >
       <Sun
         aria-hidden

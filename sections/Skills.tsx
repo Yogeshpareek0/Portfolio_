@@ -21,45 +21,44 @@ export default function Skills() {
       <div className="container-x">
         <SectionHeading
           id="skills-title"
-          eyebrow="skills"
           title="Technical skills"
           description="How my stack fits together, and the tools I use in each layer."
         />
 
         <Reveal>
-          <div className="card mb-8 p-6 sm:p-8">
-            <p className="font-mono text-xs text-accent">How a request flows through my stack</p>
-            <div className="mt-5">
+          <div className="card split lg:grid-cols-[1fr_1.7fr]">
+            <div className="flex flex-col justify-center">
+              <h3 className="mb-6 text-lg font-semibold tracking-tight">How a request flows through my stack</h3>
               <FlowDiagram
                 nodes={architectureFlow}
                 bidirectional
+                orientation="vertical"
                 label="Stack: Angular front-end calls an ASP.NET Core API, which uses Dapper ORM to reach SQL Server"
               />
+              <p className="mt-6 flex items-center gap-2 text-sm text-muted">
+                <Radio className="h-4 w-4 shrink-0 text-accent" aria-hidden /> Real-time layer: WebSocket
+              </p>
             </div>
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent2/10 px-3 py-1 text-xs font-medium text-accent2">
-              <Radio className="h-3.5 w-3.5" aria-hidden /> Real-time layer: WebSocket
-            </p>
+
+            <div className="flex flex-col justify-between divide-y divide-line !py-2 sm:!py-3">
+              {skillCategories.map((cat) => {
+                const Icon = icons[cat.icon];
+                return (
+                  <article
+                    key={cat.title}
+                    className="grid flex-1 content-center items-center gap-3 py-4 sm:grid-cols-[10rem_1fr] sm:gap-6"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon className="h-5 w-5 shrink-0 text-accent" aria-hidden />
+                      <h3 className="font-semibold">{cat.title}</h3>
+                    </div>
+                    <StaggerChips items={cat.skills} label={`${cat.title} skills`} />
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skillCategories.map((cat, i) => {
-            const Icon = icons[cat.icon];
-            return (
-              <Reveal key={cat.title} delay={(i % 3) * 0.08} direction={i % 2 ? "scale" : "up"} className="h-full">
-                <article className="card group h-full p-6 transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-accent/15 to-accent2/15 text-accent transition group-hover:rotate-6 group-hover:scale-110">
-                      <Icon className="h-5 w-5" aria-hidden />
-                    </span>
-                    <h3 className="text-lg font-semibold">{cat.title}</h3>
-                  </div>
-                  <StaggerChips items={cat.skills} label={`${cat.title} skills`} className="mt-5" />
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
       </div>
     </section>
   );

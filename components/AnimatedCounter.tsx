@@ -10,7 +10,7 @@ export default function AnimatedCounter({ value }: { value: string }) {
   const suffix = match ? match[2] : "";
 
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, margin: "-40px 0px" });
   const reduced = useReducedMotion();
   const [n, setN] = useState(0);
 

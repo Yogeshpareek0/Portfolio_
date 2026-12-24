@@ -68,7 +68,6 @@ export default function IntroLoader({ onReveal }: { onReveal: () => void }) {
                 transition={curtain}
             />
             <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-[100px]" aria-hidden />
 
             {/* Center content */}
             <motion.div
@@ -103,7 +102,7 @@ export default function IntroLoader({ onReveal }: { onReveal: () => void }) {
                         initial={{ opacity: 0, scale: 0.6 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                        className="gradient-text absolute inset-0 flex items-center justify-center text-5xl font-black tracking-tighter"
+                        className="absolute inset-0 flex items-center justify-center font-display text-4xl font-bold tracking-tight"
                     >
                         YP
                     </motion.span>
@@ -113,7 +112,7 @@ export default function IntroLoader({ onReveal }: { onReveal: () => void }) {
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.5 }}
-                    className="mt-8 text-xl font-semibold tracking-wide sm:text-2xl"
+                    className="mt-8 font-display text-xl font-semibold tracking-tight sm:text-2xl"
                 >
                     {site.name}
                 </motion.p>
@@ -121,7 +120,7 @@ export default function IntroLoader({ onReveal }: { onReveal: () => void }) {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: 0.75 }}
-                    className="mt-1.5 font-mono text-xs text-accent2 sm:text-sm"
+                    className="mt-1.5 font-mono text-xs text-muted sm:text-sm"
                 >
                     {site.tagline}
                 </motion.p>
@@ -129,7 +128,7 @@ export default function IntroLoader({ onReveal }: { onReveal: () => void }) {
                 <div className="mt-8 w-56 sm:w-64">
                     <div className="h-1 overflow-hidden rounded-full bg-line">
                         <div
-                            className="h-full rounded-full bg-gradient-to-r from-accent to-accent2"
+                            className="h-full rounded-full bg-accent"
                             style={{ width: `${progress}%` }}
                         />
                     </div>

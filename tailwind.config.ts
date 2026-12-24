@@ -16,17 +16,20 @@ const config: Config = {
         fg: withAlpha("--fg"),
         muted: withAlpha("--muted"),
         card: withAlpha("--card"),
+        raised: withAlpha("--raised"),
         line: withAlpha("--line"),
         accent: withAlpha("--accent"),
         accent2: withAlpha("--accent2"),
+        "on-accent": withAlpha("--on-accent"),
       },
       fontFamily: {
         sans: ["var(--font-inter)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-inter)", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        soft: "0 10px 40px -12px rgb(var(--shadow) / 0.18)",
-        glow: "0 0 40px -8px rgb(var(--accent) / 0.55)",
+        soft: "0 1px 2px rgb(var(--shadow) / 0.06), 0 8px 24px -16px rgb(var(--shadow) / 0.25)",
+        lift: "0 2px 4px rgb(var(--shadow) / 0.08), 0 20px 40px -20px rgb(var(--shadow) / 0.4)",
       },
       keyframes: {
         float: {
