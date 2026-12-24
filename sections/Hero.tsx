@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { education, experiences, heroIntro, heroRoles, projects, site, stats } from "@/data/portfolio";
 import SocialLinks from "@/components/SocialLinks";
 import AnimatedCounter from "@/components/AnimatedCounter";
@@ -106,9 +106,6 @@ export default function Hero() {
             <motion.div {...fade(0.5)} className="mt-8 flex flex-wrap gap-3">
               <a href="#projects" className="btn-primary">
                 View Projects <ArrowDown className="h-4 w-4" aria-hidden />
-              </a>
-              <a href={site.resumePath} download={site.resumeFileName} className="btn-ghost">
-                <Download className="h-4 w-4" aria-hidden /> Download Resume
               </a>
               <a href="#contact" className="btn-ghost">
                 <Mail className="h-4 w-4" aria-hidden /> Contact Me

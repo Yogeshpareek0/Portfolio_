@@ -1,5 +1,5 @@
 // All portfolio content lives here. Edit this file to update the site.
-// Every fact below comes from the resume; nothing is invented.
+// Every fact below is real; nothing is invented.
 
 export type NavItem = { label: string; href: string; id: string };
 
@@ -81,10 +81,8 @@ export const site = {
   email: "ykp900155@gmail.com",
   phone: "+91-9001554018",
   phoneHref: "tel:+919001554018",
-  resumePath: "/Yogesh_Pareek_Resume.pdf",
-  resumeFileName: "Yogesh_Pareek_Resume.pdf",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://yogeshpareek.vercel.app",
-  // The resume lists no GitHub / LinkedIn / location. Add them here and they
+  // GitHub / LinkedIn / location are not set yet. Add them here and they
   // will appear automatically in the hero, contact section and footer.
   github: "" as string,
   linkedin: "" as string,
@@ -342,7 +340,7 @@ export const contactTopics = [
   "Real-time features with WebSocket",
 ];
 
-// Shown as "Key strengths" — the resume lists no formal certifications or awards.
+// Shown as "Key strengths".
 export const strengths: Strength[] = [
   { icon: "database", title: "SQL Server depth", text: "Design, indexing, procedures" },
   { icon: "rocket", title: "Production projects", text: "Used by real businesses" },

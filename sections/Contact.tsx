@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, Check, CheckCircle2, Download, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import { contactTopics, site } from "@/data/portfolio";
@@ -148,14 +148,6 @@ export default function Contact() {
                   ))}
                 </ul>
               </div>
-
-              <a
-                href={site.resumePath}
-                download={site.resumeFileName}
-                className="btn-ghost w-full sm:w-auto sm:self-start lg:mt-auto"
-              >
-                <Download className="h-4 w-4" aria-hidden /> Download Resume
-              </a>
             </div>
 
             <form onSubmit={onSubmit} noValidate className="space-y-5" aria-label="Contact form">

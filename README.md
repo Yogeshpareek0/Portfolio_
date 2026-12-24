@@ -1,6 +1,6 @@
 # Yogesh Pareek — Developer Portfolio
 
-A responsive portfolio built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion** and **Lucide icons**. All content comes from the resume and lives in one file, so it's easy to update.
+A responsive portfolio built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion** and **Lucide icons**. All content lives in one file, so it's easy to update.
 
 ## Features
 
@@ -33,10 +33,9 @@ npm run lint       # TypeScript type check (tsc --noEmit)
 
 Edit **`data/portfolio.ts`**. It holds your name, contact details, skills, experience, projects and education.
 
-- To show **GitHub**, **LinkedIn** or **location**, fill in `site.github`, `site.linkedin` and `site.location`. They were not in the resume, so they are empty and hidden for now.
+- To show **GitHub**, **LinkedIn** or **location**, fill in `site.github`, `site.linkedin` and `site.location`. They are empty and hidden for now.
 - To add a **project link**, set `liveUrl` or `githubUrl` on that project.
 - To use a **profile photo**, put it in `public/` and replace the "YP" monogram in `sections/Hero.tsx` with a `next/image` component.
-- To update the **resume PDF**, replace `public/Yogesh_Pareek_Resume.pdf` (keep the file name, or change `site.resumePath`).
 
 ## Contact form setup (Resend)
 
@@ -74,5 +73,5 @@ sections/       Hero, About, Skills, Experience, Projects, Education, Contact
 hooks/          useTheme, useActiveSection
 lib/            Shared form validation
 data/           portfolio.ts — all site content
-public/         Resume PDF and static assets
+public/         Static assets (create it when you add an image)
 ```

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { navItems, site } from "@/data/portfolio";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import ThemeToggle from "./ThemeToggle";
@@ -76,13 +76,6 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2.5">
-          <a
-            href={site.resumePath}
-            download={site.resumeFileName}
-            className="btn-ghost hidden !px-4 sm:inline-flex"
-          >
-            <Download className="h-4 w-4" aria-hidden /> Resume
-          </a>
           <ThemeToggle />
           <button
             type="button"
@@ -139,14 +132,6 @@ export default function Navbar() {
                   </li>
                 ))}
               </ul>
-              <a
-                href={site.resumePath}
-                download={site.resumeFileName}
-                className="btn-primary mt-6 w-full"
-                onClick={() => setOpen(false)}
-              >
-                <Download className="h-4 w-4" aria-hidden /> Download Resume
-              </a>
             </motion.div>
           </>
         )}
